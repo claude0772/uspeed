@@ -62,13 +62,16 @@ nav.main a:hover,nav.main a[aria-current="page"]{color:var(--ink);background:var
 .btn.primary:hover{transform:translateY(-1px)}
 .btn.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
 .btn.ghost:hover{border-color:var(--ink)}
-.menu-toggle{display:none;margin-left:auto;background:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:600 .9rem var(--f-body);color:var(--ink)}
+.lang-btn{flex:none;background:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:600 .9rem var(--f-body);color:var(--ink);cursor:pointer;white-space:nowrap}
+.lang-btn:hover{border-color:var(--ink)}
+.menu-toggle{display:none;margin-left:auto;flex:none;white-space:nowrap;background:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:600 .9rem var(--f-body);color:var(--ink)}
 @media (max-width:900px){
   .menu-toggle{display:inline-flex}
   nav.main{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;background:var(--paper);border-bottom:1px solid var(--line);padding:8px max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px))}
   nav.main.open{display:flex}
   nav.main a{padding:12px}
   header.site .hdr-cta{display:none}
+  header.site .wrap{gap:10px}
 }
 
 /* sections */
@@ -229,8 +232,9 @@ footer.site a:hover{color:var(--accent)}
       <a href="#corporate">Corporate Gifts</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
-      <a href="/wholesale/">Wholesale 批發</a>
+      <a href="/wholesale/">Wholesale</a>
     </nav>
+    <button type="button" class="lang-btn" data-lang-toggle data-no-i18n>中文</button>
     <a class="btn primary hdr-cta" href="#contact">Request a quote</a>
   </div>
 </header>
@@ -252,7 +256,7 @@ footer.site a:hover{color:var(--accent)}
     <div><h4>Company</h4><ul>
       <li><a href="#about">About</a></li>
       <li><a href="#contact">Contact</a></li>
-      <li><a href="/wholesale/">Wholesale closeouts 批發清貨</a></li>
+      <li><a href="/wholesale/">Wholesale closeouts</a></li>
       <li><span class="muted" style="font-size:.93rem" data-email>hello@yourdomain.com</span></li></ul></div>
     <div class="legal">
       <span>© <span id="yr"></span> <span data-brand>Uspeed Handmade</span>, a brand of <span data-company>USpeed Inc.</span>, California</span>
@@ -281,6 +285,8 @@ footer.site a:hover{color:var(--accent)}
   </div>
 </div>
 
+<script src="/i18n-zh.js"></script>
+<script src="/wholesale/js/i18n.js"></script>
 <script>
 /* =========================================================
    SITE SETTINGS: change these, and the whole site updates.

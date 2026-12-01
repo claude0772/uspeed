@@ -38,6 +38,9 @@
     if (rec && rec.zh === s) { return; }
     var z = lookup(s);
     if (z === null) { return; }
+    var par = node.parentNode;
+    /* a form keeps sending the English choice, whatever language is on screen */
+    if (par && par.tagName === 'OPTION' && !par.hasAttribute('value')) { par.setAttribute('value', s.trim()); }
     var lead = s.match(/^\s*/)[0], trail = s.match(/\s*$/)[0];
     var out = lead + z + trail;
     saved.set(node, { en: s, zh: out });
@@ -69,7 +72,12 @@
     doAttrs(root);
     var w = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
       acceptNode: function (n) {
-        if (n.nodeType === 1) { return (SKIP[n.tagName] || n.hasAttribute('data-no-i18n')) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; }
+        if (n.nodeType === 1) {
+          if (n.hasAttribute('data-no-i18n')) { return NodeFilter.FILTER_REJECT; }
+          /* what a visitor typed in a text box is never touched, but its hint text is */
+          if (n.tagName === 'TEXTAREA') { doAttrs(n); }
+          return SKIP[n.tagName] ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+        }
         return NodeFilter.FILTER_ACCEPT;
       }
     });

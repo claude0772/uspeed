@@ -393,6 +393,7 @@ window.I18N_ZH_PATTERNS = (function () {
     return out.join('、');
   }
   return [
+    [/^(\d+) of (\d+)$/, function (m) { return m[1] + ' / ' + m[2]; }],
     [/^([\d,]+) lines? in quote list$/, function (m) { return '询价单中有 ' + m[1] + ' 项'; }],
     [/^([\d,]+) units$/, function (m) { return m[1] + ' 件'; }],
     [/^(.+), (\d+) colors or styles$/, function (m, T) { return T(m[1]) + '，' + m[2] + ' 种颜色或款式'; }],
