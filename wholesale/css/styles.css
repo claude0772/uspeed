@@ -43,6 +43,7 @@ fieldset { border: 0; min-width: 0; }
 .topline { background: var(--brand-dark); color: var(--white); font-size: 13px; }
 .topline .wrap { display: flex; gap: 20px; align-items: center; min-height: 32px; }
 .topline a { color: var(--white); margin-left: auto; }
+.topline a + a { margin-left: 0; }
 .topline-date { opacity: .85; }
 
 /* masthead */

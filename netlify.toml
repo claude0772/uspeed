@@ -1,3 +1,18 @@
-# Static site: no build step, publish the repository root.
+# Static sites, no build step. The repository root is published as-is.
+#   /            Uspeed Handmade brand site      -> uspeed-inc.com
+#   /wholesale/  USpeed Wholesale storefront     -> wholesale.uspeed-inc.com
 [build]
   publish = "."
+
+# The wholesale subdomain serves the wholesale/ folder.
+[[redirects]]
+  from = "https://wholesale.uspeed-inc.com/*"
+  to = "/wholesale/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "http://wholesale.uspeed-inc.com/*"
+  to = "/wholesale/:splat"
+  status = 200
+  force = true
