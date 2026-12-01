@@ -51,27 +51,34 @@ p{margin:0}
 /* header */
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--paper)}
 header.site{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-header.site .wrap{display:flex;align-items:center;gap:20px;min-height:66px}
+header.site .wrap{display:flex;align-items:center;gap:14px;min-height:66px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--f-display);font-size:1.35rem;white-space:nowrap}
 .logo svg{flex:none}
 nav.main{display:flex;gap:4px;margin-left:auto;align-items:center}
-nav.main a{text-decoration:none;font-size:.92rem;font-weight:600;padding:8px 10px;border-radius:999px;color:var(--muted);white-space:nowrap}
+nav.main a{text-decoration:none;font-size:.9rem;font-weight:600;padding:8px 9px;border-radius:999px;color:var(--muted);white-space:nowrap}
 nav.main a:hover,nav.main a[aria-current="page"]{color:var(--ink);background:var(--accent-soft)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 .95rem var(--f-body);padding:12px 20px;border-radius:999px;border:1px solid transparent;cursor:pointer;text-decoration:none;transition:transform .15s,background .15s}
 .btn.primary{background:var(--accent);color:var(--accent-ink)}
 .btn.primary:hover{transform:translateY(-1px)}
 .btn.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
 .btn.ghost:hover{border-color:var(--ink)}
+header.site .hdr-cta{flex:none;white-space:nowrap;padding:10px 18px}
 .lang-btn{flex:none;background:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:600 .9rem var(--f-body);color:var(--ink);cursor:pointer;white-space:nowrap}
 .lang-btn:hover{border-color:var(--ink)}
 .menu-toggle{display:none;margin-left:auto;flex:none;white-space:nowrap;background:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:600 .9rem var(--f-body);color:var(--ink)}
-@media (max-width:900px){
+@media (max-width:1200px){
   .menu-toggle{display:inline-flex}
   nav.main{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;background:var(--paper);border-bottom:1px solid var(--line);padding:8px max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px))}
   nav.main.open{display:flex}
   nav.main a{padding:12px}
   header.site .hdr-cta{display:none}
   header.site .wrap{gap:10px}
+}
+@media (max-width:420px){
+  header.site .wrap{gap:8px}
+  header.site .logo{font-size:1.08rem;gap:7px}
+  header.site .logo svg{width:26px;height:26px}
+  .menu-toggle,.lang-btn{padding:7px 10px;font-size:.82rem}
 }
 
 /* sections */
@@ -89,6 +96,35 @@ section{padding-block:clamp(56px,8vw,96px)}
 .hero-facts b{font-family:var(--f-display);font-weight:400;font-size:1.5rem}
 .hero-facts span{font-size:.82rem;color:var(--muted)}
 @media (max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+
+/* home lookbook: one large photo, a strip of small ones to switch it */
+.lb{display:grid;gap:12px;min-width:0}
+.lb-stage{position:relative}
+.lb-view{display:block;position:relative;aspect-ratio:1/1;border-radius:var(--r);overflow:hidden;background:#e9e4dc;box-shadow:var(--tile-shadow)}
+.lb-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:opacity .5s ease,transform .5s ease}
+.lb-img.from-right{opacity:0;transform:translateX(18px)}
+.lb-img.from-left{opacity:0;transform:translateX(-18px)}
+.lb-img.out{opacity:0}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;display:grid;place-items:center;padding:0}
+.lb-nav:hover{border-color:var(--ink)}
+.lb-nav.prev{left:12px}
+.lb-nav.next{right:12px}
+.lb-count{position:absolute;right:14px;bottom:12px;font-family:var(--f-mono);font-size:.72rem;background:rgba(0,0,0,.42);color:#fff;padding:3px 8px;border-radius:4px}
+.lb-thumbs{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}
+.lb-thumb{aspect-ratio:1/1;padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#e9e4dc;cursor:pointer;opacity:.62;transition:opacity .15s}
+.lb-thumb:hover{opacity:1}
+.lb-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.lb-thumb[aria-pressed="true"]{opacity:1;outline:2px solid var(--accent);outline-offset:1px}
+.lb-info{display:flex;justify-content:space-between;align-items:start;gap:16px;min-height:5.6rem;padding-top:4px}
+.lb-info > div{display:grid;gap:6px;min-width:0}
+.lb-info h3 a{text-decoration:none}
+.lb-info h3 a:hover{text-decoration:underline;text-underline-offset:3px}
+.lb-info p{color:var(--muted);font-size:.95rem;max-width:44ch}
+.lb-info .btn{flex:none;padding:10px 16px;font-size:.9rem}
+@media (max-width:520px){
+  .lb-thumbs{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .lb-info{flex-direction:column;min-height:9.5rem}
+}
 
 /* leather tile */
 .tile{position:relative;border-radius:var(--r);overflow:hidden;box-shadow:var(--tile-shadow);aspect-ratio:4/3;max-width:100%;
@@ -389,12 +425,63 @@ function tile(kind,hide,{mono="",tag="Photo coming soon",cls="",photo=null,size=
 function esc(t){return String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 const catOf = id => CATS.find(c=>c.id===id);
 const prodOf = id => PRODUCTS.find(p=>p.id===id);
+const firstLine = t => t.split(". ")[0].replace(/\.$/,"") + ".";
+
+/* ---------- home lookbook ---------- */
+const LOOK = PRODUCTS.filter(p=>p.photo);
+function lookbook(){
+  const p = LOOK[0];
+  return `<div class="lb" id="lb" role="group" aria-roledescription="carousel" aria-label="Lookbook">
+    <div class="lb-stage">
+      <a class="lb-view" id="lbView" href="#p-${p.id}"><img class="lb-img" src="${PH(...p.photo,"794xN")}" alt="${esc(p.name)}" referrerpolicy="no-referrer"></a>
+      <button type="button" class="lb-nav prev" id="lbPrev" aria-label="Previous product"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+      <button type="button" class="lb-nav next" id="lbNext" aria-label="Next product"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
+      <span class="lb-count" id="lbCount" data-no-i18n>1 / ${LOOK.length}</span>
+    </div>
+    <div class="lb-thumbs" id="lbThumbs">${LOOK.map((x,i)=>`<button type="button" class="lb-thumb" data-i="${i}" aria-pressed="${i===0}" aria-label="${esc(x.name)}"><img src="${PH(...x.photo,"170x135")}" alt="" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${PH(...x.photo)}'"></button>`).join("")}</div>
+    <div class="lb-info" id="lbInfo" aria-live="off">
+      <div><span><span class="chip" id="lbCat">${esc(catOf(p.cat).name)}</span></span><h3><a id="lbName" href="#p-${p.id}">${esc(p.name)}</a></h3><p id="lbDesc">${esc(firstLine(p.desc))}</p></div>
+      <a class="btn ghost" id="lbCta" href="#p-${p.id}">Request a quote</a>
+    </div>
+  </div>`;
+}
+let lbTimer = null;
+function wireLookbook(){
+  clearInterval(lbTimer); lbTimer = null;
+  const root = document.getElementById("lb"); if(!root) return;
+  const $ = id => document.getElementById(id);
+  const view = $("lbView"), thumbs = [...root.querySelectorAll(".lb-thumb")];
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let at = 0, hold = false;
+  const show = (k, dir, byHand) => {
+    at = (k + LOOK.length) % LOOK.length; const p = LOOK[at];
+    const img = new Image(); img.className = "lb-img" + (dir ? (dir<0 ? " from-left" : " from-right") : "");
+    img.alt = p.name; img.referrerPolicy = "no-referrer"; img.src = PH(...p.photo,"794xN");
+    view.querySelectorAll(".lb-img").forEach(o=>{ o.classList.add("out"); setTimeout(()=>o.remove(), still?0:520); });
+    view.append(img); requestAnimationFrame(()=>requestAnimationFrame(()=>img.classList.remove("from-left","from-right")));
+    $("lbInfo").setAttribute("aria-live", byHand ? "polite" : "off");
+    view.href = $("lbName").href = $("lbCta").href = "#p-" + p.id;
+    $("lbName").textContent = p.name; $("lbDesc").textContent = firstLine(p.desc); $("lbCat").textContent = catOf(p.cat).name;
+    $("lbCount").textContent = (at+1) + " / " + LOOK.length;
+    thumbs.forEach((b,i)=>b.setAttribute("aria-pressed", i===at));
+    const nx = LOOK[(at+1) % LOOK.length]; new Image().src = PH(...nx.photo,"794xN");   /* next photo is ready before it is shown */
+  };
+  const run = () => { clearInterval(lbTimer); if(still) return;
+    lbTimer = setInterval(()=>{ if(!document.getElementById("lb")){ clearInterval(lbTimer); return; } if(!hold && !document.hidden) show(at+1, 1, false); }, 4500); };
+  $("lbPrev").addEventListener("click", ()=>{ show(at-1, -1, true); run(); });
+  $("lbNext").addEventListener("click", ()=>{ show(at+1, 1, true); run(); });
+  thumbs.forEach((b,i)=>b.addEventListener("click", ()=>{ if(i!==at) show(i, i>at?1:-1, true); run(); }));
+  root.addEventListener("mouseenter", ()=>hold=true); root.addEventListener("mouseleave", ()=>hold=false);
+  root.addEventListener("focusin", ()=>hold=true); root.addEventListener("focusout", ()=>hold=false);
+  root.addEventListener("keydown", e=>{ if(e.key==="ArrowLeft"){ show(at-1,-1,true); run(); } else if(e.key==="ArrowRight"){ show(at+1,1,true); run(); } });
+  run();
+}
 
 /* ---------- views ---------- */
 function productCard(p){
   return `<a class="card" href="#p-${p.id}">${tile(p.art,COLORS[p.color].c,{mono:"A.B.",photo:p.photo,tag:"",alt:p.name})}
     <div class="meta"><h3>${esc(p.name)}</h3><span class="chip">${p.bulk?"Bulk quote":"Made to order"}</span></div>
-    <p>${esc(p.desc.split(". ")[0])}.</p></a>`;
+    <p>${esc(firstLine(p.desc))}</p></a>`;
 }
 function catCard(c){
   const n = PRODUCTS.filter(p=>p.cat===c.id).length;
@@ -422,7 +509,7 @@ V.home = () => `
       <div><b>10+</b><span>Units ships as a corporate order</span></div>
     </div>
   </div>
-  ${tile("tote","#9A5A2E",{photo:["560e96","8000521987","4n41"],size:"794xN",tag:"Distressed leather tote",cls:"tall",alt:"Large distressed leather tote"})}
+  ${lookbook()}
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -682,7 +769,7 @@ function route(){
   document.querySelectorAll("nav.main a").forEach(a=>{ if(a.getAttribute("href")==="#"+navKey) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
   document.getElementById("mainNav").classList.remove("open");
   document.getElementById("menuBtn").setAttribute("aria-expanded","false");
-  applyBrand(); wireForms(); wireProduct(h);
+  applyBrand(); wireForms(); wireProduct(h); wireLookbook();
   if(scrollTo){ requestAnimationFrame(()=>document.getElementById(scrollTo)?.scrollIntoView()); } else window.scrollTo(0,0);
 }
 window.addEventListener("hashchange",route);

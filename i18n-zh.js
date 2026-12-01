@@ -170,6 +170,7 @@ window.I18N_ZH = {
   "Preview only: chat isn't connected yet, so nothing was sent.": "预览版：咨询功能尚未接通，留言没有发出。",
   "Preview only: this form isn't connected yet, so nothing was sent.": "预览版：表单尚未接通，内容没有发出。",
   "You're on the list. We'll email you when it opens.": "已加入名单。开放时我们会发邮件通知您。",
+  "Previous product": "上一个产品", "Next product": "下一个产品", "Lookbook": "产品画册",
   "photo coming soon": "照片即将上线", "required field": "必填项", "your email": "您的邮箱",
   "Logo-engraved leather for teams and clients.": "为团队和客户准备的刻标皮具。"
 };
