@@ -286,8 +286,12 @@
         '</td><td class="n">' + n(c.units) + '</td></tr>';
     }).join('') + '</tbody>';
 
+  var charts = [];
+  var T = function (x) { return window.USPEED_I18N ? window.USPEED_I18N.t(x) : x; };
   function drawCharts() {
     var panels = document.querySelectorAll('.chart-panel');
+    charts.forEach(function (c) { c.destroy(); });
+    charts = [];
     if (typeof window.Chart === 'undefined') {
       /* chart library did not load: show the same numbers as a table and list */
       Array.prototype.forEach.call(panels, function (p) { p.classList.add('no-chart'); });
@@ -298,13 +302,13 @@
     Chart.defaults.font.family = '"Archivo", "Helvetica Neue", Arial, sans-serif';
     Chart.defaults.font.size = 12;
     Chart.defaults.color = '#1b1e22';
-    new Chart($('barChart'), {
+    charts.push(new Chart($('barChart'), {
       type: 'bar',
       data: {
-        labels: catsByUnits.map(function (c) { return c.name; }),
+        labels: catsByUnits.map(function (c) { return T(c.name); }),
         datasets: [
-          { label: 'In stock now', data: catsByUnits.map(function (c) { return c.now; }), backgroundColor: '#0b3d7a' },
-          { label: 'Within 2 weeks', data: catsByUnits.map(function (c) { return c.soon; }), backgroundColor: '#9db7d8' }
+          { label: T('In stock now'), data: catsByUnits.map(function (c) { return c.now; }), backgroundColor: '#0b3d7a' },
+          { label: T('Within 2 weeks'), data: catsByUnits.map(function (c) { return c.soon; }), backgroundColor: '#9db7d8' }
         ]
       },
       options: {
@@ -318,17 +322,17 @@
           legend: { position: 'bottom', align: 'start', labels: { boxWidth: 12, boxHeight: 12 } },
           tooltip: {
             callbacks: {
-              label: function (ctx) { return ctx.dataset.label + ': ' + n(ctx.parsed.x) + ' units'; },
-              footer: function (list) { return 'Total: ' + n(list.reduce(function (s, t) { return s + t.parsed.x; }, 0)) + ' units'; }
+              label: function (ctx) { return ctx.dataset.label + ': ' + n(ctx.parsed.x) + ' ' + T('units'); },
+              footer: function (list) { return T('Total') + ': ' + n(list.reduce(function (s, t) { return s + t.parsed.x; }, 0)) + ' ' + T('units'); }
             }
           }
         }
       }
-    });
-    new Chart($('donutChart'), {
+    }));
+    charts.push(new Chart($('donutChart'), {
       type: 'doughnut',
       data: {
-        labels: donutRows.map(function (r) { return r.name; }),
+        labels: donutRows.map(function (r) { return T(r.name); }),
         datasets: [{ data: donutRows.map(function (r) { return Math.round(r.value); }), backgroundColor: DONUT_COLORS, borderColor: '#ffffff', borderWidth: 2 }]
       },
       options: {
@@ -338,9 +342,10 @@
           tooltip: { callbacks: { label: function (ctx) { return ' ' + money0(ctx.parsed) + ' (' + Math.round(ctx.parsed / pricedValue * 100) + '%)'; } } }
         }
       }
-    });
+    }));
   }
   drawCharts();
+  document.addEventListener('uspeed:lang', drawCharts);
 
   /* ---------- category tiles ---------- */
   $('tiles').innerHTML = catsByUnits.map(function (c) {
