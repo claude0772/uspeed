@@ -134,15 +134,19 @@
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   heroLots.forEach(function (g) { g.vars = g.lines.filter(function (i) { return i.photo; }); });
   $('heroIndex').innerHTML = heroLots.map(function (g, k) {
-    return '<li><button type="button" data-slide="' + k + '"><span class="hi-name">' + esc(g.name) +
+    return '<li><button type="button" data-slide="' + k + '" title="' + esc(g.name) + '"><img src="' + esc(g.vars[0].photo) + '" alt=""><span class="hi-name">' + esc(g.name) +
       '</span><span class="hi-units">' + n(g.units) + ' units</span></button></li>';
   }).join('');
+  /* the stage shows the enlarged copy in img/lg/; if one is missing, the original photo is used */
+  function bigPhoto(src) { return src.replace(/^img\//, 'img/lg/'); }
+  function two(k) { return (k < 10 ? '0' : '') + k; }
   function lbShowImage(line, g, dir) {
     var box = $('lbImgs');
     var old = box.querySelectorAll('.lb-img');
     var img = document.createElement('img');
     img.className = 'lb-img' + (dir ? ' is-in-' + (dir > 0 ? 'right' : 'left') : '');
-    img.src = line.photo;
+    img.onerror = function () { img.onerror = null; img.src = line.photo; };
+    img.src = bigPhoto(line.photo);
     img.alt = g.name + (line.style ? ', ' + line.style : '') + ', warehouse photo';
     box.appendChild(img);
     Array.prototype.forEach.call(old, function (o) {
@@ -166,7 +170,8 @@
       (g.retail ? 'Market retail is about ' + money(g.retail) + ' a unit.' : 'Market price on request.');
     var text = $('heroText');
     text.setAttribute('aria-live', announce ? 'polite' : 'off');
-    text.innerHTML = '<p class="hero-cat">' + esc(g.cat) + (multi ? ', ' + g.lines.length + ' colors or styles' : (line.style ? ', ' + esc(line.style) : '')) + '</p>' +
+    text.innerHTML = '<p class="hero-no" data-no-i18n>' + two(heroAt + 1) + ' / ' + two(heroLots.length) + '</p>' +
+      '<p class="hero-cat">' + esc(g.cat) + (multi ? ', ' + g.lines.length + ' colors or styles' : (line.style ? ', ' + esc(line.style) : '')) + '</p>' +
       '<h3 class="hero-name">' + esc(g.name) + '</h3>' +
       '<div class="hero-figs">' + figs + '</div>' + shown +
       '<p class="hero-detail">' + detail + '</p>' +
@@ -505,7 +510,7 @@
     var k = inQuoteCount(p), units = pUnits(p, 'all');
     $('detailTitle').textContent = p.name;
     var photo = line.photo
-      ? '<div class="detail-photo"><img src="' + esc(line.photo) + '" alt="' + esc(p.name + (line.style ? ', ' + line.style : '')) + ', warehouse photo"></div>'
+      ? '<div class="detail-photo"><img src="' + esc(bigPhoto(line.photo)) + '" data-small="' + esc(line.photo) + '" onerror="this.onerror=null;this.src=this.dataset.small" alt="' + esc(p.name + (line.style ? ', ' + line.style : '')) + ', warehouse photo"></div>'
       : '<div class="detail-photo ph">' + BOX_SVG + '<span>Photo on request</span></div>';
     var withPhoto = p.lines.filter(function (i) { return i.photo; });
     var thumbs = withPhoto.length > 1

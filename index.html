@@ -97,34 +97,50 @@ section{padding-block:clamp(56px,8vw,96px)}
 .hero-facts span{font-size:.82rem;color:var(--muted)}
 @media (max-width:860px){.hero .wrap{grid-template-columns:1fr}}
 
-/* home lookbook: one large photo, a strip of small ones to switch it */
-.lb{display:grid;gap:12px;min-width:0}
-.lb-stage{position:relative}
-.lb-view{display:block;position:relative;aspect-ratio:1/1;border-radius:var(--r);overflow:hidden;background:#e9e4dc;box-shadow:var(--tile-shadow)}
-.lb-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:opacity .5s ease,transform .5s ease}
-.lb-img.from-right{opacity:0;transform:translateX(18px)}
-.lb-img.from-left{opacity:0;transform:translateX(-18px)}
-.lb-img.out{opacity:0}
-.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;display:grid;place-items:center;padding:0}
-.lb-nav:hover{border-color:var(--ink)}
-.lb-nav.prev{left:12px}
-.lb-nav.next{right:12px}
-.lb-count{position:absolute;right:14px;bottom:12px;font-family:var(--f-mono);font-size:.72rem;background:rgba(0,0,0,.42);color:#fff;padding:3px 8px;border-radius:4px}
-.lb-thumbs{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}
-.lb-thumb{aspect-ratio:1/1;padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#e9e4dc;cursor:pointer;opacity:.62;transition:opacity .15s}
-.lb-thumb:hover{opacity:1}
-.lb-thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.lb-thumb[aria-pressed="true"]{opacity:1;outline:2px solid var(--accent);outline-offset:1px}
-.lb-info{display:flex;justify-content:space-between;align-items:start;gap:16px;min-height:5.6rem;padding-top:4px}
-.lb-info > div{display:grid;gap:6px;min-width:0}
-.lb-info h3 a{text-decoration:none}
-.lb-info h3 a:hover{text-decoration:underline;text-underline-offset:3px}
-.lb-info p{color:var(--muted);font-size:.95rem;max-width:44ch}
-.lb-info .btn{flex:none;padding:10px 16px;font-size:.9rem}
-@media (max-width:520px){
-  .lb-thumbs{grid-template-columns:repeat(5,minmax(0,1fr))}
-  .lb-info{flex-direction:column;min-height:9.5rem}
+/* home stage: one cut-out product on a tinted floor, a rail of small ones to switch it.
+   The stage keeps its own light colors in dark mode, so black leather stays visible. */
+.stage{--floor:#E7DFD3;--s-ink:#1D2125;--s-muted:#5A5F63;background:var(--floor);color:var(--s-ink);padding-block:0;transition:background-color .6s ease;overflow:hidden}
+.stage .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.15fr) auto;gap:clamp(16px,3vw,40px);align-items:center;min-height:clamp(560px,74vh,700px);padding-block:36px}
+.stage-copy{display:grid;gap:16px;min-width:0;align-content:center}
+.stage-count{font-family:var(--f-mono);font-size:.8rem;letter-spacing:.12em;color:var(--s-muted)}
+.stage-copy h2{font-size:clamp(2.2rem,4vw,3.6rem);line-height:1.04;letter-spacing:-.02em}
+.stage-copy h2 a{text-decoration:none}
+.stage-kind{font-size:.95rem;font-weight:600}
+.stage-copy p{color:var(--s-muted);max-width:36ch}
+.stage-ctas{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding-top:6px}
+.stage .btn.primary{background:var(--s-ink);border-color:var(--s-ink);color:#fff}
+.stage .btn.ghost{border-color:rgba(29,33,37,.3);color:var(--s-ink);background:transparent}
+.stage-nav{display:flex;gap:8px;padding-top:10px}
+.stage-nav button{width:42px;height:42px;border-radius:999px;border:1px solid rgba(29,33,37,.3);background:transparent;color:var(--s-ink);cursor:pointer;display:grid;place-items:center;padding:0}
+.stage-nav button:hover{background:rgba(255,255,255,.6)}
+.stage-view{position:relative;display:block;aspect-ratio:1/1;width:100%;max-width:600px;justify-self:center}
+.stage-view::after{content:"";position:absolute;left:12%;right:12%;bottom:1.5%;height:7%;border-radius:50%;background:radial-gradient(closest-side,rgba(40,25,10,.3),rgba(40,25,10,0));pointer-events:none}
+.stage-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:1;transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.stage-img.from-right{opacity:0;transform:translateX(40px) scale(.97)}
+.stage-img.from-left{opacity:0;transform:translateX(-40px) scale(.97)}
+.stage-img.out{opacity:0;transform:scale(.97)}
+.stage-rail{display:grid;grid-template-columns:repeat(2,74px);gap:8px;align-content:center}
+.stage-thumb{aspect-ratio:1/1;padding:5px;border:0;border-radius:12px;background:rgba(255,255,255,.5);cursor:pointer;transition:background-color .15s}
+.stage-thumb:hover{background:rgba(255,255,255,.85)}
+.stage-thumb img{width:100%;height:100%;object-fit:contain;display:block}
+.stage-thumb[aria-pressed="true"]{background:#fff;outline:2px solid var(--s-ink);outline-offset:-2px}
+.stage :focus-visible{outline-color:var(--s-ink)}
+.intro .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,5vw,64px);align-items:start}
+.intro .hero-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.intro h1{font-size:clamp(2rem,4.2vw,3.4rem)}
+@media (max-width:980px){
+  .stage .wrap{grid-template-columns:1fr;min-height:0;gap:14px;padding-block:24px 28px}
+  .stage-copy{display:contents}
+  .stage-head{order:1;display:grid;gap:8px}
+  .stage-view{order:2;max-width:440px}
+  .stage-rail{order:3;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}
+  .stage-thumb{padding:3px;border-radius:8px}
+  .stage-body{order:4;display:grid;gap:12px;min-height:9.5rem;align-content:start}
+  .stage-nav{display:none}
+  .intro .wrap{grid-template-columns:1fr}
 }
+@media (max-width:560px){ .stage-rail{grid-template-columns:repeat(5,minmax(0,1fr))} }
+@media (min-width:981px){ .stage-head,.stage-body{display:grid;gap:16px} }
 
 /* leather tile */
 .tile{position:relative;border-radius:var(--r);overflow:hidden;box-shadow:var(--tile-shadow);aspect-ratio:4/3;max-width:100%;
@@ -427,53 +443,68 @@ const catOf = id => CATS.find(c=>c.id===id);
 const prodOf = id => PRODUCTS.find(p=>p.id===id);
 const firstLine = t => t.split(". ")[0].replace(/\.$/,"") + ".";
 
-/* ---------- home lookbook ---------- */
-const LOOK = PRODUCTS.filter(p=>p.photo);
+/* ---------- home stage ---------- */
+/* Cut-out photos live in /img/look/<id>.webp (large) and <id>-s.webp (small). floor = backdrop tint for that product. */
+const FLOOR = {"distressed-tote":"#E7DFD3","shoulder-tote":"#DDDDD7","ostrich-clutch":"#D9DEDF","ostrich-crossbody":"#E3DED5","oxford":"#D8DBE0",
+  "engraved-belt":"#EADFCC","journal-vegtan":"#E4DCCF","journal-floral":"#DCE2DE","leather-flowers":"#E0E6D8","leather-vase":"#ECDCD5"};
+const LOOK = PRODUCTS.filter(p=>FLOOR[p.id]);
+const lookImg = (p,small) => `/img/look/${p.id}${small?"-s":""}.webp`;
+const two = n => String(n).padStart(2,"0");
 function lookbook(){
   const p = LOOK[0];
-  return `<div class="lb" id="lb" role="group" aria-roledescription="carousel" aria-label="Lookbook">
-    <div class="lb-stage">
-      <a class="lb-view" id="lbView" href="#p-${p.id}"><img class="lb-img" src="${PH(...p.photo,"794xN")}" alt="${esc(p.name)}" referrerpolicy="no-referrer"></a>
-      <button type="button" class="lb-nav prev" id="lbPrev" aria-label="Previous product"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
-      <button type="button" class="lb-nav next" id="lbNext" aria-label="Next product"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
-      <span class="lb-count" id="lbCount" data-no-i18n>1 / ${LOOK.length}</span>
+  return `<section class="stage" id="stage" style="--floor:${FLOOR[p.id]}" role="group" aria-roledescription="carousel" aria-label="Lookbook"><div class="wrap">
+    <div class="stage-copy">
+      <div class="stage-head">
+        <span class="stage-count" id="stCount" data-no-i18n>${two(1)} / ${two(LOOK.length)}</span>
+        <h2><a id="stName" href="#p-${p.id}">${esc(p.name)}</a></h2>
+      </div>
+      <div class="stage-body" id="stBody" aria-live="off">
+        <span class="stage-kind" id="stKind">${esc(catOf(p.cat).name)}</span>
+        <p id="stDesc">${esc(firstLine(p.desc))}</p>
+        <div class="stage-ctas"><a class="btn primary" id="stCta" href="#p-${p.id}">Request a quote</a><a class="btn ghost" href="#shop">All products</a></div>
+        <div class="stage-nav">
+          <button type="button" id="stPrev" aria-label="Previous product"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+          <button type="button" id="stNext" aria-label="Next product"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
+        </div>
+      </div>
     </div>
-    <div class="lb-thumbs" id="lbThumbs">${LOOK.map((x,i)=>`<button type="button" class="lb-thumb" data-i="${i}" aria-pressed="${i===0}" aria-label="${esc(x.name)}"><img src="${PH(...x.photo,"170x135")}" alt="" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${PH(...x.photo)}'"></button>`).join("")}</div>
-    <div class="lb-info" id="lbInfo" aria-live="off">
-      <div><span><span class="chip" id="lbCat">${esc(catOf(p.cat).name)}</span></span><h3><a id="lbName" href="#p-${p.id}">${esc(p.name)}</a></h3><p id="lbDesc">${esc(firstLine(p.desc))}</p></div>
-      <a class="btn ghost" id="lbCta" href="#p-${p.id}">Request a quote</a>
-    </div>
-  </div>`;
+    <a class="stage-view" id="stView" href="#p-${p.id}"><img class="stage-img" src="${lookImg(p)}" alt="${esc(p.name)}" width="800" height="800"></a>
+    <div class="stage-rail" id="stRail">${LOOK.map((x,i)=>`<button type="button" class="stage-thumb" data-i="${i}" aria-pressed="${i===0}" aria-label="${esc(x.name)}"><img src="${lookImg(x,true)}" alt="" width="176" height="176"></button>`).join("")}</div>
+  </div></section>`;
 }
 let lbTimer = null;
 function wireLookbook(){
   clearInterval(lbTimer); lbTimer = null;
-  const root = document.getElementById("lb"); if(!root) return;
+  const root = document.getElementById("stage"); if(!root) return;
   const $ = id => document.getElementById(id);
-  const view = $("lbView"), thumbs = [...root.querySelectorAll(".lb-thumb")];
+  const view = $("stView"), thumbs = [...root.querySelectorAll(".stage-thumb")];
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let at = 0, hold = false;
   const show = (k, dir, byHand) => {
     at = (k + LOOK.length) % LOOK.length; const p = LOOK[at];
-    const img = new Image(); img.className = "lb-img" + (dir ? (dir<0 ? " from-left" : " from-right") : "");
-    img.alt = p.name; img.referrerPolicy = "no-referrer"; img.src = PH(...p.photo,"794xN");
-    view.querySelectorAll(".lb-img").forEach(o=>{ o.classList.add("out"); setTimeout(()=>o.remove(), still?0:520); });
+    const img = new Image(); img.className = "stage-img" + (dir ? (dir<0 ? " from-left" : " from-right") : "");
+    img.alt = p.name; img.width = img.height = 800; img.src = lookImg(p);
+    view.querySelectorAll(".stage-img").forEach(o=>{ o.classList.add("out"); setTimeout(()=>o.remove(), still?0:520); });
     view.append(img); requestAnimationFrame(()=>requestAnimationFrame(()=>img.classList.remove("from-left","from-right")));
-    $("lbInfo").setAttribute("aria-live", byHand ? "polite" : "off");
-    view.href = $("lbName").href = $("lbCta").href = "#p-" + p.id;
-    $("lbName").textContent = p.name; $("lbDesc").textContent = firstLine(p.desc); $("lbCat").textContent = catOf(p.cat).name;
-    $("lbCount").textContent = (at+1) + " / " + LOOK.length;
+    root.style.setProperty("--floor", FLOOR[p.id]);
+    $("stBody").setAttribute("aria-live", byHand ? "polite" : "off");
+    view.href = $("stName").href = $("stCta").href = "#p-" + p.id;
+    $("stName").textContent = p.name; $("stDesc").textContent = firstLine(p.desc); $("stKind").textContent = catOf(p.cat).name;
+    $("stCount").textContent = two(at+1) + " / " + two(LOOK.length);
     thumbs.forEach((b,i)=>b.setAttribute("aria-pressed", i===at));
-    const nx = LOOK[(at+1) % LOOK.length]; new Image().src = PH(...nx.photo,"794xN");   /* next photo is ready before it is shown */
+    new Image().src = lookImg(LOOK[(at+1) % LOOK.length]);   /* next photo is ready before it is shown */
   };
   const run = () => { clearInterval(lbTimer); if(still) return;
-    lbTimer = setInterval(()=>{ if(!document.getElementById("lb")){ clearInterval(lbTimer); return; } if(!hold && !document.hidden) show(at+1, 1, false); }, 4500); };
-  $("lbPrev").addEventListener("click", ()=>{ show(at-1, -1, true); run(); });
-  $("lbNext").addEventListener("click", ()=>{ show(at+1, 1, true); run(); });
+    lbTimer = setInterval(()=>{ if(!document.getElementById("stage")){ clearInterval(lbTimer); return; } if(!hold && !document.hidden) show(at+1, 1, false); }, 5000); };
+  $("stPrev").addEventListener("click", ()=>{ show(at-1, -1, true); run(); });
+  $("stNext").addEventListener("click", ()=>{ show(at+1, 1, true); run(); });
   thumbs.forEach((b,i)=>b.addEventListener("click", ()=>{ if(i!==at) show(i, i>at?1:-1, true); run(); }));
   root.addEventListener("mouseenter", ()=>hold=true); root.addEventListener("mouseleave", ()=>hold=false);
   root.addEventListener("focusin", ()=>hold=true); root.addEventListener("focusout", ()=>hold=false);
   root.addEventListener("keydown", e=>{ if(e.key==="ArrowLeft"){ show(at-1,-1,true); run(); } else if(e.key==="ArrowRight"){ show(at+1,1,true); run(); } });
+  /* swipe on a phone */
+  let x0 = null; view.addEventListener("touchstart", e=>{ x0 = e.touches[0].clientX; }, {passive:true});
+  view.addEventListener("touchend", e=>{ if(x0===null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if(Math.abs(dx) > 40){ show(at + (dx<0?1:-1), dx<0?1:-1, true); run(); } }, {passive:true});
   run();
 }
 
@@ -497,10 +528,14 @@ const HOW = `<ol class="steps">
 
 const V = {};
 V.home = () => `
-<section class="hero"><div class="wrap">
+${lookbook()}
+
+<section class="intro"><div class="wrap">
   <div class="hero-copy">
     <span class="eyebrow">Real leather · Made to order · Personalized</span>
     <h1>Leather goods made for one person at a time.</h1>
+  </div>
+  <div class="hero-copy">
     <p class="lede">Bags, belts, journal covers and made-to-measure shoes, cut to your size and engraved with your name. Tell us what you want and we'll send a quote.</p>
     <div class="hero-ctas"><a class="btn primary" href="#shop">Browse the collection</a><a class="btn ghost" href="#c-footwear">Made-to-measure shoes</a></div>
     <div class="hero-facts">
@@ -509,7 +544,6 @@ V.home = () => `
       <div><b>10+</b><span>Units ships as a corporate order</span></div>
     </div>
   </div>
-  ${lookbook()}
 </div></section>
 
 <section class="band"><div class="wrap">
